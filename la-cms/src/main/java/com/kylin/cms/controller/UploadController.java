@@ -1,5 +1,6 @@
 package com.kylin.cms.controller;
 
+import com.kylin.common.core.annotation.NoApiInterceptor;
 import com.kylin.common.core.beans.ResultBean;
 import com.kylin.common.core.exception.ServiceException;
 import com.kylin.common.oss.enums.FileType;
@@ -31,6 +32,7 @@ public class UploadController {
     @Autowired
     private DatePathStrategy datePathStrategy;
 
+    @NoApiInterceptor
     @PostMapping("/upload")
     public ResultBean<Object> importData(@RequestParam("file") MultipartFile file, @RequestParam("type") String type) {
         try {
