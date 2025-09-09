@@ -9,7 +9,6 @@ import com.kylin.common.log.annotation.Log;
 import com.kylin.common.log.enums.BusinessType;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import javax.validation.Valid;
@@ -31,7 +30,7 @@ public class AdController
 	/**
      * 查询广告位管理列表
      */
-	@PreAuthorize("@ss.hasPermi('cms:ad:list')")
+//	@PreAuthorize("@ss.hasPermi('cms:ad:list')")
     @GetMapping("/list")
     public ResultBean<Page<Ad>> list(Ad ad)
     {
@@ -49,7 +48,7 @@ public class AdController
 	/**
      * 获取广告位管理详细信息
      */
-    @PreAuthorize("@ss.hasPermi('cms:ad:query')")
+//    @PreAuthorize("@ss.hasPermi('cms:ad:query')")
     @GetMapping(value = "/{adId}")
     public ResultBean<Ad> getInfo(@PathVariable Long adId)
     {
@@ -62,7 +61,7 @@ public class AdController
 	/**
      * 新增广告位管理
      */
-    @PreAuthorize("@ss.hasPermi('cms:ad:add')")
+//    @PreAuthorize("@ss.hasPermi('cms:ad:add')")
     @Log(title = "广告位管理", businessType = BusinessType.INSERT)
     @PostMapping
     public ResultBean<Object> add(@RequestBody @Valid Ad ad)
@@ -74,7 +73,7 @@ public class AdController
 	/*
      * 修改广告位管理
      */
-    @PreAuthorize("@ss.hasPermi('cms:ad:edit')")
+//    @PreAuthorize("@ss.hasPermi('cms:ad:edit')")
     @Log(title = "广告位管理", businessType = BusinessType.UPDATE)
     @PutMapping
     public ResultBean<Object> edit(@RequestBody @Valid Ad ad)
@@ -86,7 +85,7 @@ public class AdController
 	/**
      * 删除广告位管理
      */
-    @PreAuthorize("@ss.hasPermi('cms:ad:remove')")
+//    @PreAuthorize("@ss.hasPermi('cms:ad:remove')")
     @Log(title = "广告位管理", businessType = BusinessType.DELETE)
     @DeleteMapping("/{adIds}")
     public ResultBean<Object> remove(@PathVariable Long[] adIds)
