@@ -1,7 +1,10 @@
 package com.kylin.cms.controller;
 
+import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.kylin.cms.entity.Article;
+import com.kylin.cms.entity.Category;
 import com.kylin.cms.service.ArticleService;
+import com.kylin.cms.service.CategoryService;
 import com.kylin.common.core.beans.ResultBean;
 import com.kylin.common.core.entity.Page;
 import com.kylin.common.core.validator.Assert;
@@ -10,10 +13,14 @@ import com.kylin.common.log.enums.BusinessType;
 import org.apache.commons.lang3.ObjectUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.util.CollectionUtils;
 import org.springframework.web.bind.annotation.*;
 
 import javax.validation.Valid;
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.List;
+import java.util.stream.Collectors;
 
 /**
  * 文章资讯控制层
@@ -28,6 +35,9 @@ public class ArticleController
     @Autowired
     private ArticleService articleService;
 
+    @Autowired
+    private CategoryService categoryService;
+
 	/**
      * 查询文章资讯列表
      */
@@ -35,10 +45,21 @@ public class ArticleController
     @GetMapping("/list")
     public ResultBean<Page<Article>> list(Article article)
     {
+
+        List<Long> categoryIds = new ArrayList<>();
+        if(article.getCategoryId() != null) {
+            List<Category> categories = categoryService.getBaseMapper().selectList(new LambdaQueryWrapper<Category>()
+                    .and(t -> t.like(Category::getParentIds, "," + article.getCategoryId() + ",").or().eq(Category::getId, article.getCategoryId()))
+                    .eq(Category::getStatus, "0")
+            );
+            categoryIds = categories.stream().map(Category::getId).collect(Collectors.toList());
+        }
+
         // 搜索条件
         article.getQueryWrapper().apply( " t1.category_id = t2.id ")
                     .like(StringUtils.isNotBlank(article.getTitle()), "t1.title", article.getTitle())
-                    .eq(StringUtils.isNotBlank(article.getCategoryId()), "t1.category_id", article.getCategoryId())
+                    .in(!CollectionUtils.isEmpty(categoryIds), "t1.category_id", categoryIds)
+                    .eq(ObjectUtils.isNotEmpty(article.getParentId()), "t1.parent_id", article.getParentId())
                     .eq(StringUtils.isNotBlank(article.getIsShow()), "t1.is_show", article.getIsShow())
                     .eq(ObjectUtils.isNotEmpty(article.getShowSort()), "t1.show_sort", article.getShowSort())
                     .eq(StringUtils.isNotBlank(article.getStatus()), "t1.status", article.getStatus())
@@ -47,6 +68,47 @@ public class ArticleController
         page = articleService.listPage(page,article);
 
         return ResultBean.onSuccess(page);
+    }
+
+    /**
+     * 根据父类ID查询所有子分类下的文章
+     */
+    @GetMapping("/listByParentId/{parentId}")
+    public ResultBean<List<Article>> listByParentId(@PathVariable Long parentId)
+    {
+        // 非空校验
+        Assert.isBlank("父类ID不能为空", parentId);
+        List<Article> articles = articleService.getByParentId(parentId);
+        return ResultBean.onSuccess(articles);
+    }
+
+    /**
+     * 根据分类ID及其子分类查询文章（包含分类信息）
+     * 先查询大类，再查询子类下的所有文章
+     */
+    @GetMapping("/listByCategoryAndChildren/{categoryId}")
+    public ResultBean<List<Article>> listByCategoryAndChildren(@PathVariable String categoryId)
+    {
+        // 非空校验
+        Assert.isBlank("分类ID不能为空", categoryId);
+        List<Article> articles = articleService.getByCategoryAndChildren(categoryId);
+        return ResultBean.onSuccess(articles);
+    }
+
+    /**
+     * 根据分类层级查询文章
+     * @param categoryId 分类ID
+     * @param includeChildren 是否包含子分类，默认为true
+     */
+    @GetMapping("/listByCategory/{categoryId}")
+    public ResultBean<List<Article>> listByCategory(
+            @PathVariable String categoryId,
+            @RequestParam(defaultValue = "true") boolean includeChildren)
+    {
+        // 非空校验
+        Assert.isBlank("分类ID不能为空", categoryId);
+        List<Article> articles = articleService.getArticlesByCategory(categoryId, includeChildren);
+        return ResultBean.onSuccess(articles);
     }
 
 	/**
@@ -99,7 +161,5 @@ public class ArticleController
         int count = articleService.deleteBatchIds(Arrays.asList(articleIds));
         return ResultBean.onSuccess().put("count", count);
     }
-
-
 
 }

@@ -6,6 +6,10 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
     
     <resultMap type="com.kylin.cms.entity.Ad" id="AdResult">
         <result property="id"    column="id"    />
+        <result property="title"    column="title"    />
+        <result property="description"    column="description"    />
+        <result property="picUrl"    column="pic_url"    />
+        <result property="picFileId"    column="pic_file_id"    />
         <result property="url"    column="url"    />
         <result property="position"    column="position"    />
         <result property="status"    column="status"    />

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.kylin.cms.mapper.FavoriteMapper">
+
+    <resultMap type="com.kylin.cms.entity.Favorite" id="FavoriteResult">
+        <result property="id"           column="id"         />
+        <result property="userId"       column="user_id"    />
+        <result property="targetId"     column="target_id"  />
+        <result property="targetType"   column="target_type"/>
+        <result property="createTime"   column="create_time"/>
+    </resultMap>
+
+    <select id="countByTarget" resultType="java.lang.Long">
+        SELECT COUNT(*) 
+        FROM cms_favorite
+        WHERE target_id = #{targetId}
+        AND target_type = #{targetType}
+    </select>
+
+    <select id="checkFavorite" resultType="java.lang.Long">
+        SELECT COUNT(*) 
+        FROM cms_favorite
+        WHERE user_id = #{userId}
+        AND target_id = #{targetId}
+        AND target_type = #{targetType}
+    </select>
+
+</mapper>
+

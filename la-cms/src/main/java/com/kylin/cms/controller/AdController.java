@@ -36,6 +36,7 @@ public class AdController
     {
         // 搜索条件
         ad.getQueryWrapper()
+                    .like(StringUtils.isNotBlank(ad.getTitle()), "title", ad.getTitle())
                     .eq(StringUtils.isNotBlank(ad.getPosition()), "position", ad.getPosition())
                     .eq(StringUtils.isNotBlank(ad.getStatus()), "status", ad.getStatus())
         ;

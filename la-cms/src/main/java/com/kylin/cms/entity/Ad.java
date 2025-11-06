@@ -22,6 +22,14 @@ public class Ad extends DataEntity<Ad>
     @TableId(type = IdType.AUTO)
     private Long id;
 
+    /** 广告标题 */
+    @Excel(name = "广告标题")
+    private String title;
+
+    /** 广告描述 */
+    @Excel(name = "广告描述")
+    private String description;
+
     /** 封面图片 */
     @Excel(name = "封面图片")
     private String picUrl;

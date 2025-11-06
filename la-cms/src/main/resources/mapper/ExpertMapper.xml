@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.kylin.cms.mapper.ExpertMapper">
+    
+    <resultMap type="com.kylin.cms.entity.Expert" id="ExpertResult">
+        <result property="id"    column="id"    />
+        <result property="name"    column="name"    />
+        <result property="description"    column="description"    />
+        <result property="avatar"    column="avatar"    />
+        <result property="avatarFileId"    column="avatar_file_id"    />
+        <result property="title"    column="title"    />
+        <result property="organization"    column="organization"    />
+        <result property="level"    column="level"    />
+        <result property="levelBgColor"    column="level_bg_color"    />
+        <result property="levelColor"    column="level_color"    />
+        <result property="projects"    column="projects"    />
+        <result property="papers"    column="papers"    />
+        <result property="patents"    column="patents"    />
+        <result property="awards"    column="awards"    />
+        <result property="fields"    column="fields"    />
+        <result property="categoryIds"    column="category_ids"    />
+        <result property="bio"    column="bio"    />
+        <result property="achievements"    column="achievements"    />
+        <result property="representativePapers"    column="representative_papers"    />
+        <result property="email"    column="email"    />
+        <result property="office"    column="office"    />
+        <result property="isShow"    column="is_show"    />
+        <result property="isHome"    column="is_home"    />
+        <result property="showSort"    column="show_sort"    />
+        <result property="status"    column="status"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="remarks"    column="remarks"    />
+    </resultMap>
+
+    <select id="selectPage" resultType="com.kylin.cms.entity.Expert">
+        select * from cms_expert
+        ${ew.customSqlSegment}
+    </select>
+
+</mapper>
+

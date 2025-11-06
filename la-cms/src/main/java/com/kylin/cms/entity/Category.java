@@ -22,9 +22,17 @@ public class Category extends TreeEntity<Category>
     @TableId(type = IdType.AUTO)
     private Long id;
 
-    /** 封面图片 */
+    /** 分类名称 */
     @Excel(name = "分类名称")
     private String name;
+
+    /** 颜色 */
+    @Excel(name = "颜色")
+    private String color;
+
+    /** 英文标识 */
+    @Excel(name = "英文标识")
+    private String code;
 
     @Override
     public String getLabel() {

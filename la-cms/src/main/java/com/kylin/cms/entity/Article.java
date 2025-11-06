@@ -35,6 +35,10 @@ public class Article extends DataEntity<Article>
     @Excel(name = "栏目编号")
     private String categoryId;
 
+    /** 父类ID */
+    @Excel(name = "父类ID")
+    private Long parentId;
+
     /** 分类名称 */
     @TableField(exist = false)
     private String categoryName;
@@ -56,6 +60,10 @@ public class Article extends DataEntity<Article>
     /** 文章作者 */
     @Excel(name = "文章作者")
     private String author;
+
+    /** 作者头像 */
+    @Excel(name = "作者头像")
+    private String authorAvatar;
 
     /** 文章内容 */
     @Excel(name = "文章内容")

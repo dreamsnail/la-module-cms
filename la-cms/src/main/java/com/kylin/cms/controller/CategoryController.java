@@ -4,6 +4,7 @@ import com.kylin.cms.entity.Category;
 import com.kylin.cms.service.CategoryService;
 import com.kylin.common.core.beans.ResultBean;
 import com.kylin.common.core.entity.Page;
+import com.kylin.common.core.security.SecurityUtils;
 import com.kylin.common.core.validator.Assert;
 import com.kylin.common.core.validator.BeanValidator;
 import com.kylin.common.log.annotation.Log;
@@ -48,6 +49,41 @@ public class CategoryController
         page.setSize(100);
         page.setTotal(categoryList.size());
         return ResultBean.onSuccess(page);
+    }
+
+    /**
+     * 根据code查询该分类及其所有子分类
+     */
+//    @PreAuthorize("@ss.hasPermi('cms:category:list')")
+    @GetMapping("/listByCode/{code}")
+    public ResultBean<List<Category>> listByCode(@PathVariable String code)
+    {
+        Assert.isBlank("查询code不能为空", code);
+        List<Category> list = categoryService.getCategoryListByCode(code);
+        return ResultBean.onSuccess(list);
+    }
+
+    @GetMapping("/code/{code}")
+    public ResultBean<Category> getByCode(@PathVariable  String code) {
+        Category category = categoryService.getBaseMapper().selectByCode(code);
+        return ResultBean.onSuccess(category);
+    }
+
+    /**
+     * 获取栏目分类下拉树列表
+     */
+//    @PreAuthorize("@ss.hasPermi('cms:category:list')")
+    @GetMapping("/tree")
+    public ResultBean<List<Category>> treeSelect(Category category)
+    {
+        // 搜索条件
+        category.getQueryWrapper()
+                .like(StringUtils.isNotBlank(category.getName()), "name", category.getName())
+                .eq(StringUtils.isNotBlank(category.getStatus()), "status", category.getStatus())
+        ;
+        List<Category> list = categoryService.list(category);
+        List<Category> categoryList = categoryService.convertChildList(list, Category.ROOT_CODE);
+        return ResultBean.onSuccess(categoryList);
     }
 
     /**
@@ -104,5 +140,9 @@ public class CategoryController
         categoryService.delete(categoryId);
         return ResultBean.onSuccess();
     }
+
+
+
+
 
 }

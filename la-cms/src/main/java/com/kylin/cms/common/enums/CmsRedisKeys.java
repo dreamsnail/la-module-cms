@@ -13,6 +13,20 @@ public enum CmsRedisKeys implements AbstractRedisKeys {
     CMS_AD_LIST("cms:ad:list"),
     /** 首页资讯 */
     CMS_ARTICLE_HOME_LIST("cms:article:home:list"),
+    /** 功能模块列表 */
+    CMS_MODULE_LIST("cms:module:list"),
+    /** 栏目分类列表 */
+    CMS_CATEGORY_LIST("cms:category:list"),
+    /** 专家列表 */
+    CMS_EXPERT_LIST("cms:expert:list"),
+    /** 首页推荐专家列表 */
+    CMS_EXPERT_HOME_LIST("cms:expert:home:list"),
+    /** 服务详情列表 */
+    CMS_SERVICE_DETAIL_LIST("cms:serviceDetail:list"),
+    /** 首页推荐服务详情列表 */
+    CMS_SERVICE_DETAIL_HOME_LIST("cms:serviceDetail:home:list"),
+    /** 系统动态列表 */
+    CMS_TREND_LIST("cms:trend:list"),
 
     ;
     private String key;
