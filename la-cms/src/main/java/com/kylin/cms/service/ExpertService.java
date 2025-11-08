@@ -36,7 +36,7 @@ public class ExpertService extends DataServiceImpl<ExpertMapper, Expert>
             expertList = mapper.selectList(new QueryWrapper<Expert>()
                 .eq("is_show", "1")
                 .eq("status", "0")
-                .orderByAsc("show_sort"));
+                .orderByAsc("show_sort").orderByDesc("create_time"));
             if(!expertList.isEmpty()) {
                 redisService.setCacheList(CmsRedisKeys.CMS_EXPERT_LIST.key(), expertList);
             }

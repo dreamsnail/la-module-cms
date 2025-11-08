@@ -10,11 +10,13 @@ import com.kylin.common.core.beans.ResultBean;
 import com.kylin.common.core.entity.Page;
 import com.kylin.common.core.security.SecurityUtils;
 import com.kylin.common.core.validator.Assert;
+import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.Comparator;
 import java.util.List;
+import java.util.Objects;
 import java.util.stream.Collectors;
 
 @RestController
@@ -126,9 +128,17 @@ public class OpenApiController {
      */
     @SaIgnore
     @GetMapping("/expert/list")
-    public ResultBean<List<Expert>> getExpertList() {
-        List<Expert> expertList = expertService.getExpertList();
-        return ResultBean.onSuccess(expertList);
+    public ResultBean<Page<Expert>> getExpertList(Long categoryId,String key) {
+        Page<Expert> page = new Page<>();
+
+        page = expertService.listPage(page, new QueryWrapper<Expert>()
+                .like(!Objects.isNull(categoryId),"category_ids", categoryId)
+                .and(StringUtils.isNotBlank( key), wrapper -> wrapper.like("name", key).or().like("fields", key))
+                .eq("is_show", "1")
+                .orderByDesc("show_sort")
+                .orderByDesc("create_time")
+        );
+        return ResultBean.onSuccess(page);
     }
 
 
