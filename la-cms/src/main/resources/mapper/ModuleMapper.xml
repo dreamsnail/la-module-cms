@@ -22,10 +22,6 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         <result property="updateTime"    column="update_time"    />
     </resultMap>
 
-    <select id="selectPage" resultType="com.kylin.cms.entity.Module">
-        select * from cms_module
-        ${ew.customSqlSegment}
-    </select>
 
 </mapper>
 
