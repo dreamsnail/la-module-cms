@@ -82,6 +82,7 @@ public class OpenApiController {
     public ResultBean<Page<Article>> getArticleList(@PathVariable  Long parentId) {
         Page<Article> page = new Page<>();
         articleService.listPage(page, new QueryWrapper<Article>()
+                .apply( " t1.category_id = t2.id ")
                 .eq("t1.parent_id", parentId)
                 .eq("t1.is_show", "Y")
                 .eq("t1.is_hot", "Y")
