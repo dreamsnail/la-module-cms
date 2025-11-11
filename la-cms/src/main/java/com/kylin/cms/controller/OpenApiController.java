@@ -65,13 +65,30 @@ public class OpenApiController {
 
 
     /**
-     * 获取热点文章
+     * 获取首页文章
      */
     @SaIgnore
     @GetMapping("/article/{parentId}/list/home")
     public ResultBean<List<Article>> getHotArticleList(@PathVariable  Long parentId) {
         List<Article> homeList = articleService.getHomeList(parentId);
         return ResultBean.onSuccess(homeList);
+    }
+
+    /**
+     * 获取热门/精选文章
+     */
+    @SaIgnore
+    @GetMapping("/article/{parentId}/list/hot")
+    public ResultBean<Page<Article>> getArticleList(@PathVariable  Long parentId) {
+        Page<Article> page = new Page<>();
+        articleService.listPage(page, new QueryWrapper<Article>()
+                .eq("t1.parent_id", parentId)
+                .eq("t1.is_show", "Y")
+                .eq("t1.is_hot", "Y")
+                .orderByDesc("t1.show_sort")
+                .orderByDesc("t1.create_time")
+        );
+        return ResultBean.onSuccess(page);
     }
 
 

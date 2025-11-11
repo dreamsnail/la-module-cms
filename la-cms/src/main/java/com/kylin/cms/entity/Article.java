@@ -85,6 +85,9 @@ public class Article extends DataEntity<Article>
 
     /** 是否推荐到首页 */
     private String isHome;
+    
+    /** 是否热门精选 */
+    private String isHot;
 
     /** 排序，99置顶 */
     @Excel(name = "排序，99置顶")
