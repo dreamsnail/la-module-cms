@@ -124,6 +124,7 @@ public class OpenApiController {
     /**
      * 获取文章详情
      */
+    @SaIgnore
     @GetMapping("/article")
     public ResultBean<Article> getArticleDetail(String id) {
         Article article = articleService.getById(id);
