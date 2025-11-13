@@ -32,23 +32,19 @@ public class ArticleService extends DataServiceImpl<ArticleMapper, Article>
      * @author wuhao
      * @version 1.0.0 - 2023/8/2
      */
-    public List<Article> getHomeList(Long parentId) {
-        // 使用包含parentId的缓存键，避免不同parentId之间的数据混淆
-        String cacheKey = CmsRedisKeys.CMS_ARTICLE_HOME_LIST.key() + ":" + parentId;
-        List<Article> articleList = redisService.getCacheList(cacheKey);
-        
+    public synchronized List<Article> getHomeList(Long parentId) {
+        List<Article> articleList = redisService.getCacheList(CmsRedisKeys.CMS_ARTICLE_HOME_LIST.key());
         if(articleList.isEmpty()) {
-            // 直接在数据库查询时就加上parentId条件，避免后续过滤
             articleList = mapper.selectList(
-                    new QueryWrapper<Article>()
-                            .eq("is_home", "Y")
+                    new QueryWrapper<Article>().eq("is_home", "Y")
                             .eq("is_show", "Y")
-                            .eq("parent_id", parentId)
             );
             if(!articleList.isEmpty()) {
-                redisService.setCacheList(cacheKey, articleList);
+                redisService.setCacheList(CmsRedisKeys.CMS_ARTICLE_HOME_LIST.key(), articleList);
             }
         }
+
+        articleList = articleList.stream().filter(article -> article.getParentId().equals(parentId)).collect(Collectors.toList());
 
         return articleList;
     }
@@ -103,7 +99,7 @@ public class ArticleService extends DataServiceImpl<ArticleMapper, Article>
     @Override
     public void clearCache() {
         // 清除所有首页文章相关的缓存（使用通配符模式）
-        redisService.deleteObjects(CmsRedisKeys.CMS_ARTICLE_HOME_LIST.key() + ":*");
+        redisService.deleteObject(CmsRedisKeys.CMS_ARTICLE_HOME_LIST.key());
     }
 
 }
