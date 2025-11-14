@@ -1,5 +1,6 @@
 package com.kylin.cms.service;
 
+import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.kylin.cms.common.enums.CmsRedisKeys;
 import com.kylin.cms.entity.Ad;
 import com.kylin.cms.mapper.AdMapper;
@@ -33,9 +34,7 @@ public class AdService extends DataServiceImpl<AdMapper, Ad>
     public List<Ad> getCacheList() {
         List<Ad> adList = redisService.getCacheList(CmsRedisKeys.CMS_AD_LIST.key());
         if(adList.isEmpty()) {
-            Ad ad = new Ad();
-            ad.setStatus(DataEntity.STATUS_NORMAL);
-            adList = list(ad);
+            adList = list(new LambdaQueryWrapper<Ad>().eq(Ad::getStatus, DataEntity.STATUS_NORMAL).orderByDesc(Ad::getUpdateTime));
             redisService.setCacheList(CmsRedisKeys.CMS_AD_LIST.key(), adList);
         }
         return adList;
