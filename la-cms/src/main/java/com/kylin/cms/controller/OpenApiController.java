@@ -117,6 +117,7 @@ public class OpenApiController {
                 .eq( categoryId != null,"t1.category_id", categoryId)
                 .eq(parentId != null, "t1.parent_id", parentId)
                 .eq("t1.is_show", "Y")
+                .orderByDesc("t1.show_sort").orderByDesc("t1.create_time")
         );
         return ResultBean.onSuccess(page);
     }
