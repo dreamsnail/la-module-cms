@@ -63,6 +63,7 @@ public class ArticleController
                     .eq(StringUtils.isNotBlank(article.getIsShow()), "t1.is_show", article.getIsShow())
                     .eq(ObjectUtils.isNotEmpty(article.getShowSort()), "t1.show_sort", article.getShowSort())
                     .eq(StringUtils.isNotBlank(article.getStatus()), "t1.status", article.getStatus())
+                    .orderByDesc("t1.show_sort").orderByDesc("t1.create_time")
         ;
         Page<Article> page = new Page<Article>();
         page = articleService.listPage(page,article);
