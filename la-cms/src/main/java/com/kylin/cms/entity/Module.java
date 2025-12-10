@@ -49,6 +49,14 @@ public class Module extends DataEntity<Module>
     /** 功能链接地址 */
     @Excel(name = "功能链接地址")
     private String linkUrl;
+    
+    /**
+     * 跳转类型：app小程序；web-浏览器；thrid-app: 三方小程序
+     */
+    private String linkType;
+    
+    /** 第三方小程序appid */
+    private String appid;
 
     /** 排序 */
     @Excel(name = "排序")
