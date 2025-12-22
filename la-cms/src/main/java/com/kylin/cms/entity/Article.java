@@ -88,6 +88,12 @@ public class Article extends DataEntity<Article>
     
     /** 是否热门精选 */
     private String isHot;
+    
+    /** 是否专栏：0-否；1-是 */
+    private String isColumn;
+
+    /** 专栏ID */
+    private String columnId;
 
     /** 排序，99置顶 */
     @Excel(name = "排序，99置顶")
