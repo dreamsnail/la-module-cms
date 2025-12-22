@@ -93,7 +93,7 @@ public class Article extends DataEntity<Article>
     private String isColumn;
 
     /** 专栏ID */
-    private String columnId;
+    private Long columnId;
 
     /** 排序，99置顶 */
     @Excel(name = "排序，99置顶")
