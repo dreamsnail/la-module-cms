@@ -103,5 +103,8 @@ public class Article extends DataEntity<Article>
     @Excel(name = "关键字，逗号分隔")
     private String keywords;
 
+    /** 附件地址 */
+    private String fileUrl;
+
  }
 
