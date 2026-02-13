@@ -69,6 +69,11 @@ public class Article extends DataEntity<Article>
     @Excel(name = "文章内容")
     private String content;
 
+    /**
+     * 编辑模式：01-富文本；02-源码，方便发布公众号文章，直接拷贝html代码即可
+     */
+    private String model;
+
     /** 是否外链 */
     private String isLink;
     
