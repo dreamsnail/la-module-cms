@@ -41,7 +41,7 @@ public class ExpertController
                 .eq(StringUtils.isNotBlank(expert.getLevel()), "level", expert.getLevel())
                 .eq(StringUtils.isNotBlank(expert.getIsShow()), "is_show", expert.getIsShow())
                 .eq(StringUtils.isNotBlank(expert.getIsHome()), "is_home", expert.getIsHome())
-                .eq(StringUtils.isNotBlank(expert.getStatus()), "status", expert.getStatus())
+                .eq(expert.getStatus() != null, "status", expert.getStatus())
                 .orderByAsc("show_sort")
         ;
         Page<Expert> page = new Page<Expert>();

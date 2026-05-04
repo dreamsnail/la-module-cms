@@ -39,7 +39,8 @@ public class TrendController
                 .like(StringUtils.isNotBlank(trend.getContent()), "content", trend.getContent())
                 .eq(StringUtils.isNotBlank(trend.getType()), "type", trend.getType())
                 .eq(StringUtils.isNotBlank(trend.getIsShow()), "is_show", trend.getIsShow())
-                .eq(StringUtils.isNotBlank(trend.getStatus()), "status", trend.getStatus())
+                .eq(trend.getStatus() != null, "status", trend.getStatus())
+                .orderByDesc("show_sort")
         ;
         
         Page<Trend> page = new Page<Trend>();

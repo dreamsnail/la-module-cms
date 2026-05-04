@@ -111,5 +111,8 @@ public class Article extends DataEntity<Article>
     /** 附件地址 */
     private String fileUrl;
 
+    /** 扩展信息对象 */
+    private Object extend;
+
  }
 

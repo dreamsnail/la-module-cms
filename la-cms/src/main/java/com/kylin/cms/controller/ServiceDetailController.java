@@ -39,7 +39,7 @@ public class ServiceDetailController
                 .like(StringUtils.isNotBlank(serviceDetail.getName()), "name", serviceDetail.getName())
                 .eq(StringUtils.isNotBlank(serviceDetail.getIsShow()), "is_show", serviceDetail.getIsShow())
                 .eq(StringUtils.isNotBlank(serviceDetail.getIsHome()), "is_home", serviceDetail.getIsHome())
-                .eq(StringUtils.isNotBlank(serviceDetail.getStatus()), "status", serviceDetail.getStatus())
+                .eq(serviceDetail.getStatus() != null, "status", serviceDetail.getStatus())
                 .orderByAsc("show_sort")
         ;
         Page<ServiceDetail> page = new Page<ServiceDetail>();

@@ -39,7 +39,7 @@ public class CategoryController
         // 搜索条件
         category.getQueryWrapper()
                 .like(StringUtils.isNotBlank(category.getName()), "name", category.getName())
-                .eq(StringUtils.isNotBlank(category.getStatus()), "status", category.getStatus())
+                .eq(category.getStatus() != null, "status", category.getStatus())
         ;
         List<Category> list = categoryService.list(category);
         List<Category> categoryList = categoryService.convertChildList(list, Category.ROOT_CODE);
@@ -79,7 +79,7 @@ public class CategoryController
         // 搜索条件
         category.getQueryWrapper()
                 .like(StringUtils.isNotBlank(category.getName()), "name", category.getName())
-                .eq(StringUtils.isNotBlank(category.getStatus()), "status", category.getStatus())
+                .eq(category.getStatus() != null, "status", category.getStatus())
         ;
         List<Category> list = categoryService.list(category);
         List<Category> categoryList = categoryService.convertChildList(list, Category.ROOT_CODE);

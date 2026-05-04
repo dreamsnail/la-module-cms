@@ -38,7 +38,7 @@ public class AdController
         ad.getQueryWrapper()
                     .like(StringUtils.isNotBlank(ad.getTitle()), "title", ad.getTitle())
                     .eq(StringUtils.isNotBlank(ad.getPosition()), "position", ad.getPosition())
-                    .eq(StringUtils.isNotBlank(ad.getStatus()), "status", ad.getStatus())
+                    .eq(ad.getStatus() != null, "status", ad.getStatus())
         ;
         Page<Ad> page = new Page<Ad>();
         page = adService.listPage(page,ad);

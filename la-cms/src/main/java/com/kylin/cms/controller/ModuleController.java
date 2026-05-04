@@ -42,7 +42,7 @@ public class ModuleController
                     .eq(StringUtils.isNotBlank(module.getPosition()), "position", module.getPosition())
                     .eq(StringUtils.isNotBlank(module.getIsShow()), "is_show", module.getIsShow())
                     .eq(ObjectUtils.isNotEmpty(module.getShowSort()), "show_sort", module.getShowSort())
-                    .eq(StringUtils.isNotBlank(module.getStatus()), "status", module.getStatus())
+                    .eq(module.getStatus() != null, "status", module.getStatus())
                     .orderByAsc("show_sort")
         ;
         Page<Module> page = new Page<Module>();
