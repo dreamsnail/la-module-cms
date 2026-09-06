@@ -2,6 +2,7 @@ package com.kylin.cms.controller;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.kylin.cms.entity.Article;
+import cn.dev33.satoken.annotation.SaCheckPermission;
 import com.kylin.cms.entity.Category;
 import com.kylin.cms.service.ArticleService;
 import com.kylin.cms.service.CategoryService;
@@ -41,7 +42,7 @@ public class ArticleController
 	/**
      * 查询文章资讯列表
      */
-//	@PreAuthorize("@ss.hasPermi('cms:article:list')")
+    @SaCheckPermission("cms:article:list")
     @GetMapping("/list")
     public ResultBean<Page<Article>> list(Article article)
     {
@@ -115,7 +116,7 @@ public class ArticleController
 	/**
      * 获取文章资讯详细信息
      */
-//    @PreAuthorize("@ss.hasPermi('cms:article:query')")
+    @SaCheckPermission("cms:article:query")
     @GetMapping(value = "/{articleId}")
     public ResultBean<Article> getInfo(@PathVariable Long articleId)
     {
@@ -128,7 +129,7 @@ public class ArticleController
 	/**
      * 新增文章资讯
      */
-//    @PreAuthorize("@ss.hasPermi('cms:article:add')")
+    @SaCheckPermission("cms:article:add")
     @Log(title = "文章资讯", businessType = BusinessType.INSERT)
     @PostMapping
     public ResultBean<Object> add(@RequestBody @Valid Article article)
@@ -140,7 +141,7 @@ public class ArticleController
 	/*
      * 修改文章资讯
      */
-//    @PreAuthorize("@ss.hasPermi('cms:article:edit')")
+    @SaCheckPermission("cms:article:edit")
     @Log(title = "文章资讯", businessType = BusinessType.UPDATE)
     @PutMapping
     public ResultBean<Object> edit(@RequestBody @Valid Article article)
@@ -152,7 +153,7 @@ public class ArticleController
 	/**
      * 删除文章资讯
      */
-//    @PreAuthorize("@ss.hasPermi('cms:article:remove')")
+    @SaCheckPermission("cms:article:remove")
     @Log(title = "文章资讯", businessType = BusinessType.DELETE)
     @DeleteMapping("/{articleIds}")
     public ResultBean<Object> remove(@PathVariable Long[] articleIds)

@@ -1,5 +1,6 @@
 package com.kylin.cms.controller;
 
+import cn.dev33.satoken.annotation.SaCheckPermission;
 import com.kylin.cms.entity.Trend;
 import com.kylin.cms.service.TrendService;
 import com.kylin.common.core.beans.ResultBean;
@@ -31,6 +32,7 @@ public class TrendController
     /**
      * 查询系统动态列表
      */
+    @SaCheckPermission("cms:trend:list")
     @GetMapping("/list")
     public ResultBean<Page<Trend>> list(Trend trend)
     {
@@ -52,6 +54,7 @@ public class TrendController
     /**
      * 根据动态类型查询动态列表
      */
+    @SaCheckPermission("cms:trend:list")
     @GetMapping("/listByType")
     public ResultBean<List<Trend>> listByType(@RequestParam(required = false) String type)
     {
@@ -64,6 +67,7 @@ public class TrendController
     /**
      * 获取系统动态详细信息
      */
+    @SaCheckPermission("cms:trend:query")
     @GetMapping(value = "/{trendId}")
     public ResultBean<Trend> getInfo(@PathVariable Long trendId)
     {
@@ -76,6 +80,7 @@ public class TrendController
     /**
      * 新增系统动态
      */
+    @SaCheckPermission("cms:trend:add")
     @Log(title = "系统动态", businessType = BusinessType.INSERT)
     @PostMapping
     public ResultBean<Object> add(@RequestBody @Valid Trend trend)
@@ -87,6 +92,7 @@ public class TrendController
     /**
      * 修改系统动态
      */
+    @SaCheckPermission("cms:trend:edit")
     @Log(title = "系统动态", businessType = BusinessType.UPDATE)
     @PutMapping
     public ResultBean<Object> edit(@RequestBody @Valid Trend trend)
@@ -98,6 +104,7 @@ public class TrendController
     /**
      * 删除系统动态
      */
+    @SaCheckPermission("cms:trend:remove")
     @Log(title = "系统动态", businessType = BusinessType.DELETE)
     @DeleteMapping("/{trendIds}")
     public ResultBean<Object> remove(@PathVariable Long[] trendIds)

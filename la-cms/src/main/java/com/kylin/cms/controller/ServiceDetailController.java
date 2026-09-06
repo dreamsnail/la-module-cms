@@ -1,6 +1,7 @@
 package com.kylin.cms.controller;
 
 import com.kylin.cms.entity.ServiceDetail;
+import cn.dev33.satoken.annotation.SaCheckPermission;
 import com.kylin.cms.service.ServiceDetailService;
 import com.kylin.common.core.beans.ResultBean;
 import com.kylin.common.core.entity.Page;
@@ -30,7 +31,7 @@ public class ServiceDetailController
     /**
      * 查询服务详情列表
      */
-//    @PreAuthorize("@ss.hasPermi('cms:serviceDetail:list')")
+    @SaCheckPermission("cms:serviceDetail:list")
     @GetMapping("/list")
     public ResultBean<Page<ServiceDetail>> list(ServiceDetail serviceDetail)
     {
@@ -50,7 +51,7 @@ public class ServiceDetailController
     /**
      * 获取服务详情详细信息
      */
-//    @PreAuthorize("@ss.hasPermi('cms:serviceDetail:query')")
+    @SaCheckPermission("cms:serviceDetail:query")
     @GetMapping(value = "/{serviceDetailId}")
     public ResultBean<ServiceDetail> getInfo(@PathVariable Long serviceDetailId)
     {
@@ -63,7 +64,7 @@ public class ServiceDetailController
     /**
      * 新增服务详情
      */
-//    @PreAuthorize("@ss.hasPermi('cms:serviceDetail:add')")
+    @SaCheckPermission("cms:serviceDetail:add")
     @Log(title = "服务详情", businessType = BusinessType.INSERT)
     @PostMapping
     public ResultBean<Object> add(@RequestBody @Valid ServiceDetail serviceDetail)
@@ -77,7 +78,7 @@ public class ServiceDetailController
     /**
      * 修改服务详情
      */
-//    @PreAuthorize("@ss.hasPermi('cms:serviceDetail:edit')")
+    @SaCheckPermission("cms:serviceDetail:edit")
     @Log(title = "服务详情", businessType = BusinessType.UPDATE)
     @PutMapping
     public ResultBean<Object> edit(@RequestBody @Valid ServiceDetail serviceDetail)
@@ -91,7 +92,7 @@ public class ServiceDetailController
     /**
      * 删除服务详情
      */
-//    @PreAuthorize("@ss.hasPermi('cms:serviceDetail:remove')")
+    @SaCheckPermission("cms:serviceDetail:remove")
     @Log(title = "服务详情", businessType = BusinessType.DELETE)
     @DeleteMapping("/{serviceDetailId}")
     public ResultBean<Object> remove(@PathVariable Long serviceDetailId)

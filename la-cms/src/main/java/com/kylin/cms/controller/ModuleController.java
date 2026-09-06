@@ -1,6 +1,7 @@
 package com.kylin.cms.controller;
 
 import com.kylin.cms.entity.Module;
+import cn.dev33.satoken.annotation.SaCheckPermission;
 import com.kylin.cms.service.ModuleService;
 import com.kylin.common.core.beans.ResultBean;
 import com.kylin.common.core.entity.Page;
@@ -31,7 +32,7 @@ public class ModuleController
 	/**
      * 查询功能模块列表
      */
-//	("@ss.hasPermi('cms:module:list')")
+    @SaCheckPermission("cms:module:list")
     @GetMapping("/list")
     public ResultBean<Page<Module>> list(Module module)
     {
@@ -54,7 +55,7 @@ public class ModuleController
 	/**
      * 获取功能模块详细信息
      */
-//    @PreAuthorize("@ss.hasPermi('cms:module:query')")
+    @SaCheckPermission("cms:module:query")
     @GetMapping(value = "/{moduleId}")
     public ResultBean<Module> getInfo(@PathVariable Long moduleId)
     {
@@ -67,7 +68,7 @@ public class ModuleController
 	/**
      * 新增功能模块
      */
-//    @PreAuthorize("@ss.hasPermi('cms:module:add')")
+    @SaCheckPermission("cms:module:add")
     @Log(title = "功能模块", businessType = BusinessType.INSERT)
     @PostMapping
     public ResultBean<Object> add(@RequestBody @Valid Module module)
@@ -79,7 +80,7 @@ public class ModuleController
 	/*
      * 修改功能模块
      */
-//    @PreAuthorize("@ss.hasPermi('cms:module:edit')")
+    @SaCheckPermission("cms:module:edit")
     @Log(title = "功能模块", businessType = BusinessType.UPDATE)
     @PutMapping
     public ResultBean<Object> edit(@RequestBody @Valid Module module)
@@ -91,7 +92,7 @@ public class ModuleController
 	/**
      * 删除功能模块
      */
-//    @PreAuthorize("@ss.hasPermi('cms:module:remove')")
+    @SaCheckPermission("cms:module:remove")
     @Log(title = "功能模块", businessType = BusinessType.DELETE)
     @DeleteMapping("/{moduleIds}")
     public ResultBean<Object> remove(@PathVariable Long[] moduleIds)

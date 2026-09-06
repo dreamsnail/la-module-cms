@@ -1,6 +1,7 @@
 package com.kylin.cms.controller;
 
 import com.kylin.cms.entity.Category;
+import cn.dev33.satoken.annotation.SaCheckPermission;
 import com.kylin.cms.service.CategoryService;
 import com.kylin.common.core.beans.ResultBean;
 import com.kylin.common.core.entity.Page;
@@ -32,7 +33,7 @@ public class CategoryController
     /**
      * 查询栏目分类列表
      */
-//    @PreAuthorize("@ss.hasPermi('cms:category:list')")
+    @SaCheckPermission("cms:category:list")
     @GetMapping("/list")
     public ResultBean<Page<Category>> list(Category category)
     {
@@ -54,7 +55,7 @@ public class CategoryController
     /**
      * 根据code查询该分类及其所有子分类
      */
-//    @PreAuthorize("@ss.hasPermi('cms:category:list')")
+    @SaCheckPermission("cms:category:list")
     @GetMapping("/listByCode/{code}")
     public ResultBean<List<Category>> listByCode(@PathVariable String code)
     {
@@ -72,7 +73,7 @@ public class CategoryController
     /**
      * 获取栏目分类下拉树列表
      */
-//    @PreAuthorize("@ss.hasPermi('cms:category:list')")
+    @SaCheckPermission("cms:category:list")
     @GetMapping("/tree")
     public ResultBean<List<Category>> treeSelect(Category category)
     {
@@ -89,7 +90,7 @@ public class CategoryController
     /**
      * 获取栏目分类详细信息
      */
-//    @PreAuthorize("@ss.hasPermi('cms:category:query')")
+    @SaCheckPermission("cms:category:query")
     @GetMapping(value = "/{categoryId}")
     public ResultBean<Category> getInfo(@PathVariable Long categoryId)
     {
@@ -102,7 +103,7 @@ public class CategoryController
     /**
      * 新增栏目分类
      */
-//    @PreAuthorize("@ss.hasPermi('cms:category:add')")
+    @SaCheckPermission("cms:category:add")
     @Log(title = "栏目分类", businessType = BusinessType.INSERT)
     @PostMapping
     public ResultBean<Object> add(@RequestBody @Valid Category category)
@@ -116,7 +117,7 @@ public class CategoryController
     /*
      * 修改栏目分类
      */
-//    @PreAuthorize("@ss.hasPermi('cms:category:edit')")
+    @SaCheckPermission("cms:category:edit")
     @Log(title = "栏目分类", businessType = BusinessType.UPDATE)
     @PutMapping
     public ResultBean<Object> edit(@RequestBody @Valid Category category)
@@ -130,7 +131,7 @@ public class CategoryController
     /**
      * 删除栏目分类
      */
-//    @PreAuthorize("@ss.hasPermi('cms:category:remove')")
+    @SaCheckPermission("cms:category:remove")
     @Log(title = "栏目分类", businessType = BusinessType.DELETE)
     @DeleteMapping("/{categoryId}")
     public ResultBean<Object> remove(@PathVariable Long categoryId)

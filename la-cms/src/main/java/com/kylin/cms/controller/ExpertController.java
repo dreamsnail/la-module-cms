@@ -1,6 +1,7 @@
 package com.kylin.cms.controller;
 
 import com.kylin.cms.entity.Expert;
+import cn.dev33.satoken.annotation.SaCheckPermission;
 import com.kylin.cms.service.ExpertService;
 import com.kylin.common.core.beans.ResultBean;
 import com.kylin.common.core.entity.Page;
@@ -30,7 +31,7 @@ public class ExpertController
     /**
      * 查询专家管理列表
      */
-//    @PreAuthorize("@ss.hasPermi('cms:expert:list')")
+    @SaCheckPermission("cms:expert:list")
     @GetMapping("/list")
     public ResultBean<Page<Expert>> list(Expert expert)
     {
@@ -52,7 +53,7 @@ public class ExpertController
     /**
      * 获取专家管理详细信息
      */
-//    @PreAuthorize("@ss.hasPermi('cms:expert:query')")
+    @SaCheckPermission("cms:expert:query")
     @GetMapping(value = "/{expertId}")
     public ResultBean<Expert> getInfo(@PathVariable Long expertId)
     {
@@ -65,7 +66,7 @@ public class ExpertController
     /**
      * 新增专家管理
      */
-//    @PreAuthorize("@ss.hasPermi('cms:expert:add')")
+    @SaCheckPermission("cms:expert:add")
     @Log(title = "专家管理", businessType = BusinessType.INSERT)
     @PostMapping
     public ResultBean<Object> add(@RequestBody @Valid Expert expert)
@@ -79,7 +80,7 @@ public class ExpertController
     /**
      * 修改专家管理
      */
-//    @PreAuthorize("@ss.hasPermi('cms:expert:edit')")
+    @SaCheckPermission("cms:expert:edit")
     @Log(title = "专家管理", businessType = BusinessType.UPDATE)
     @PutMapping
     public ResultBean<Object> edit(@RequestBody @Valid Expert expert)
@@ -93,7 +94,7 @@ public class ExpertController
     /**
      * 删除专家管理
      */
-//    @PreAuthorize("@ss.hasPermi('cms:expert:remove')")
+    @SaCheckPermission("cms:expert:remove")
     @Log(title = "专家管理", businessType = BusinessType.DELETE)
     @DeleteMapping("/{expertId}")
     public ResultBean<Object> remove(@PathVariable Long expertId)
