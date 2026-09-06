@@ -1,9 +1,7 @@
 package com.kylin.cms.entity;
 
 import cn.afterturn.easypoi.excel.annotation.Excel;
-import com.baomidou.mybatisplus.annotation.IdType;
 import com.baomidou.mybatisplus.annotation.TableField;
-import com.baomidou.mybatisplus.annotation.TableId;
 import com.kylin.common.core.entity.DataEntity;
 import com.baomidou.mybatisplus.annotation.TableName;
 import lombok.Data;
@@ -18,10 +16,6 @@ import lombok.Data;
 @TableName("cms_article")
 public class Article extends DataEntity<Article>
 {
-
-    /** 编号 */
-    @TableId(type = IdType.AUTO)
-    private Long id;
 
     /** 文章标题 */
     @Excel(name = "文章标题")

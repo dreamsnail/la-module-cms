@@ -1,8 +1,6 @@
 package com.kylin.cms.entity;
 
 import cn.afterturn.easypoi.excel.annotation.Excel;
-import com.baomidou.mybatisplus.annotation.IdType;
-import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableName;
 import com.kylin.common.core.entity.DataEntity;
 import lombok.Data;
@@ -17,10 +15,6 @@ import lombok.Data;
 @TableName("cms_expert")
 public class Expert extends DataEntity<Expert>
 {
-
-    /** 编号 */
-    @TableId(type = IdType.AUTO)
-    private Long id;
 
     /** 专家姓名 */
     @Excel(name = "专家姓名")

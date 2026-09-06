@@ -1,8 +1,6 @@
 package com.kylin.cms.entity;
 
 import cn.afterturn.easypoi.excel.annotation.Excel;
-import com.baomidou.mybatisplus.annotation.IdType;
-import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableName;
 import com.kylin.common.core.entity.DataEntity;
 import com.kylin.common.core.entity.TreeEntity;
@@ -18,10 +16,6 @@ import lombok.Data;
 @TableName("cms_category")
 public class Category extends TreeEntity<Category>
 {
-    /** 编号 */
-    @TableId(type = IdType.AUTO)
-    private Long id;
-
     /** 分类名称 */
     @Excel(name = "分类名称")
     private String name;
