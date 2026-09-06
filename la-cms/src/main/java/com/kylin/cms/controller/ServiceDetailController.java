@@ -3,8 +3,11 @@ package com.kylin.cms.controller;
 import com.kylin.cms.entity.ServiceDetail;
 import cn.dev33.satoken.annotation.SaCheckPermission;
 import com.kylin.cms.service.ServiceDetailService;
+import com.kylin.cms.service.TrendService;
 import com.kylin.common.core.beans.ResultBean;
 import com.kylin.common.core.entity.Page;
+import com.kylin.common.core.security.SecurityUtils;
+import com.kylin.common.core.security.domain.LoginUser;
 import com.kylin.common.core.validator.Assert;
 import com.kylin.common.core.validator.BeanValidator;
 import com.kylin.common.log.annotation.Log;
@@ -27,6 +30,9 @@ public class ServiceDetailController
 {
     @Autowired
     private ServiceDetailService serviceDetailService;
+
+    @Autowired
+    private TrendService trendService;
 
     /**
      * 查询服务详情列表
@@ -72,6 +78,9 @@ public class ServiceDetailController
         // 参数校验
         BeanValidator.validate(serviceDetail);
         int count = serviceDetailService.save(serviceDetail);
+        // 4.0：F8 —— 接上服务发布这个真实触发点
+        LoginUser loginUser = SecurityUtils.getLoginUser();
+        trendService.createServiceTrend(loginUser != null ? loginUser.getNickName() : "系统", serviceDetail.getName());
         return ResultBean.onSuccess();
     }
 

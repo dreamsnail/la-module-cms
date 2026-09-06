@@ -45,9 +45,15 @@ public class CategoryController
         List<Category> list = categoryService.list(category);
         List<Category> categoryList = categoryService.convertChildList(list, Category.ROOT_CODE);
 
+        // 4.0：F6 —— 这里塞进 Page 的其实是完整的树形数据，不是真正按页切片的结果
+        // （对树做基于行数的分页切片会切断父子关系）。之前硬编码 size=100，一旦分类数超过
+        // 100，size/total 就会让前端分页组件以为存在"第二页"，而后端根本不识别 current 参数，
+        // 点下一页只会拿到一模一样的全量数据。这里让 size 始终等于实际记录数，保证只有一页，
+        // 从根源上避免这个假分页的陷阱；真正干净的做法是像 treeSelect() 一样直接返回 List，
+        // 但那样要同步改前端 useTable 的调用方式，留给 Phase 5 前端联调时一起做。
         Page<Category> page = new Page<>();
         page.setRecords(categoryList);
-        page.setSize(100);
+        page.setSize(Math.max(categoryList.size(), 1)); // 避免空列表时 size=0 导致前端分页组件除零
         page.setTotal(categoryList.size());
         return ResultBean.onSuccess(page);
     }

@@ -6,8 +6,11 @@ import cn.dev33.satoken.annotation.SaCheckPermission;
 import com.kylin.cms.entity.Category;
 import com.kylin.cms.service.ArticleService;
 import com.kylin.cms.service.CategoryService;
+import com.kylin.cms.service.TrendService;
 import com.kylin.common.core.beans.ResultBean;
 import com.kylin.common.core.entity.Page;
+import com.kylin.common.core.security.SecurityUtils;
+import com.kylin.common.core.security.domain.LoginUser;
 import com.kylin.common.core.validator.Assert;
 import com.kylin.common.log.annotation.Log;
 import com.kylin.common.log.enums.BusinessType;
@@ -38,6 +41,9 @@ public class ArticleController
 
     @Autowired
     private CategoryService categoryService;
+
+    @Autowired
+    private TrendService trendService;
 
 	/**
      * 查询文章资讯列表
@@ -135,6 +141,10 @@ public class ArticleController
     public ResultBean<Object> add(@RequestBody @Valid Article article)
     {
         int count = articleService.save(article);
+        // 4.0：F8 —— TrendService.createArticleTrend 之前是写好了但从未被调用的孤儿方法，
+        // 这里接上文章发布这个真实触发点
+        LoginUser loginUser = SecurityUtils.getLoginUser();
+        trendService.createArticleTrend(loginUser != null ? loginUser.getNickName() : "系统", article.getTitle());
         return ResultBean.onSuccess();
     }
 

@@ -151,8 +151,11 @@ public class OpenApiController {
     public ResultBean<Page<Expert>> getExpertList(Long categoryId,String key) {
         Page<Expert> page = new Page<>();
 
+        // 4.0：F7 —— category_ids 是逗号分隔的字符串（如 "1,2,13"），之前用 LIKE 子串匹配，
+        // categoryId=1 会连带误命中 11/21/31 等。FIND_IN_SET 是精确的集合包含匹配，
+        // apply() 走 PreparedStatement 参数绑定，不是拼接 SQL 字符串，不引入注入风险。
         page = expertService.listPage(page, new QueryWrapper<Expert>()
-                .like(!Objects.isNull(categoryId),"category_ids", categoryId)
+                .apply(!Objects.isNull(categoryId),"FIND_IN_SET({0}, category_ids)", categoryId)
                 .and(StringUtils.isNotBlank( key), wrapper -> wrapper.like("name", key).or().like("fields", key))
                 .eq("is_show", "1")
                 .orderByDesc("show_sort")

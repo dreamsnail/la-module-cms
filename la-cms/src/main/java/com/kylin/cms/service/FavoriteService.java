@@ -8,6 +8,7 @@ import com.kylin.cms.entity.Favorite;
 import com.kylin.cms.mapper.FavoriteMapper;
 import com.kylin.common.core.entity.Page;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.dao.DuplicateKeyException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -52,8 +53,16 @@ public class FavoriteService extends ServiceImpl<FavoriteMapper, Favorite>
         favorite.setTargetId(targetId);
         favorite.setTargetType(targetType);
         favorite.setCreateTime(new Date());
-        
-        return this.save(favorite);
+
+        // 4.0：F15 —— 上面的查重和这里的插入之间存在竞态窗口，并发重复收藏时
+        // DB 的 uk_user_target 唯一键会兜底拦住，但之前没有捕获这个异常，
+        // 会把 DuplicateKeyException 原样抛给调用方。这里转换成和"已经收藏过了"
+        // 同样的幂等返回，而不是让并发请求里晚到的那个报错。
+        try {
+            return this.save(favorite);
+        } catch (DuplicateKeyException e) {
+            return false;
+        }
     }
 
     /**

@@ -3,6 +3,7 @@ package com.kylin.cms.controller;
 import com.kylin.cms.entity.Expert;
 import cn.dev33.satoken.annotation.SaCheckPermission;
 import com.kylin.cms.service.ExpertService;
+import com.kylin.cms.service.TrendService;
 import com.kylin.common.core.beans.ResultBean;
 import com.kylin.common.core.entity.Page;
 import com.kylin.common.core.validator.Assert;
@@ -27,6 +28,9 @@ public class ExpertController
 {
     @Autowired
     private ExpertService expertService;
+
+    @Autowired
+    private TrendService trendService;
 
     /**
      * 查询专家管理列表
@@ -74,6 +78,8 @@ public class ExpertController
         // 参数校验
         BeanValidator.validate(expert);
         int count = expertService.save(expert);
+        // 4.0：F8 —— 接上专家入驻这个真实触发点
+        trendService.createExpertTrend(expert.getName());
         return ResultBean.onSuccess();
     }
 
