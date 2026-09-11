@@ -63,14 +63,14 @@ public class ArticleController
         }
 
         // 搜索条件
-        article.getQueryWrapper().apply( " t1.category_id = t2.id ")
-                    .like(StringUtils.isNotBlank(article.getTitle()), "t1.title", article.getTitle())
-                    .in(!CollectionUtils.isEmpty(categoryIds), "t1.category_id", categoryIds)
-                    .eq(ObjectUtils.isNotEmpty(article.getParentId()), "t1.parent_id", article.getParentId())
-                    .eq(StringUtils.isNotBlank(article.getIsShow()), "t1.is_show", article.getIsShow())
-                    .eq(ObjectUtils.isNotEmpty(article.getShowSort()), "t1.show_sort", article.getShowSort())
-                    .eq(article.getStatus() != null, "t1.status", article.getStatus())
-                    .orderByDesc("t1.show_sort").orderByDesc("t1.create_time")
+        article.getQueryWrapper()
+                    .like(StringUtils.isNotBlank(article.getTitle()), "title", article.getTitle())
+                    .in(!CollectionUtils.isEmpty(categoryIds), "category_id", categoryIds)
+                    .eq(ObjectUtils.isNotEmpty(article.getParentId()), "parent_id", article.getParentId())
+                    .eq(StringUtils.isNotBlank(article.getIsShow()), "is_show", article.getIsShow())
+                    .eq(ObjectUtils.isNotEmpty(article.getShowSort()), "show_sort", article.getShowSort())
+                    .eq(article.getStatus() != null, "status", article.getStatus())
+                    .orderByDesc("show_sort").orderByDesc("create_time")
         ;
         Page<Article> page = new Page<Article>();
         page = articleService.listPage(page,article);

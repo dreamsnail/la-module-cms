@@ -82,12 +82,11 @@ public class OpenApiController {
     public ResultBean<Page<Article>> getArticleList(@PathVariable  Long parentId) {
         Page<Article> page = new Page<>();
         articleService.listPage(page, new QueryWrapper<Article>()
-                .apply( " t1.category_id = t2.id ")
-                .eq("t1.parent_id", parentId)
-                .eq("t1.is_show", "Y")
-                .eq("t1.is_hot", "Y")
-                .orderByDesc("t1.show_sort")
-                .orderByDesc("t1.create_time")
+                .eq("parent_id", parentId)
+                .eq("is_show", "Y")
+                .eq("is_hot", "Y")
+                .orderByDesc("show_sort")
+                .orderByDesc("create_time")
         );
         return ResultBean.onSuccess(page);
     }
@@ -113,11 +112,10 @@ public class OpenApiController {
     public ResultBean<Page<Article>> getArticleList(Long categoryId, Long parentId) {
         Page<Article> page = new Page<>();
         page = articleService.listPage(page, new QueryWrapper<Article>()
-                .apply("t1.category_id = t2.id")
-                .eq( categoryId != null,"t1.category_id", categoryId)
-                .eq(parentId != null, "t1.parent_id", parentId)
-                .eq("t1.is_show", "Y")
-                .orderByDesc("t1.show_sort").orderByDesc("t1.create_time")
+                .eq( categoryId != null,"category_id", categoryId)
+                .eq(parentId != null, "parent_id", parentId)
+                .eq("is_show", "Y")
+                .orderByDesc("show_sort").orderByDesc("create_time")
         );
         return ResultBean.onSuccess(page);
     }

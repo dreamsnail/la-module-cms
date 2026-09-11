@@ -26,10 +26,5 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         <result property="remarks"    column="remarks"    />
     </resultMap>
 
-    <select id="selectPage" resultType="com.kylin.cms.entity.ServiceDetail">
-        select * from cms_service_detail
-        ${ew.customSqlSegment}
-    </select>
-
 </mapper>
 

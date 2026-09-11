@@ -1,15 +1,24 @@
 package com.kylin.cms.service;
 
+import com.baomidou.mybatisplus.core.conditions.Wrapper;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.kylin.cms.common.enums.CmsRedisKeys;
 import com.kylin.cms.entity.Article;
+import com.kylin.cms.entity.Category;
 import com.kylin.cms.mapper.ArticleMapper;
+import com.kylin.cms.mapper.CategoryMapper;
+import com.kylin.common.core.entity.Page;
 import com.kylin.common.core.service.impl.DataServiceImpl;
 import com.kylin.common.redis.service.RedisService;
+import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.function.Function;
 import java.util.stream.Collectors;
 
 /**
@@ -24,6 +33,58 @@ public class ArticleService extends DataServiceImpl<ArticleMapper, Article>
 
     @Autowired
     private RedisService redisService;
+
+    @Autowired
+    private CategoryMapper categoryMapper;
+
+    /**
+     * 分页查询，并回填分类名称。
+     * <p>
+     * 分类名称原来靠 ArticleMapper.xml 里覆盖 selectPage 做联表查询带出来，但 MyBatis-Plus
+     * 3.5.4 起 selectPage 变成了 default 方法、不再是可被 XML 覆盖的 MappedStatement，
+     * 那套覆盖已经失效。这里改成查完之后按分类 ID 批量回填，既不用联表（避免表别名、
+     * COUNT 语句改写、逻辑删除条件这一堆坑），也不会产生 N+1 查询。
+     */
+    @Override
+    public Page<Article> listPage(Page<Article> page, Article entity) {
+        return fillCategoryName(super.listPage(page, entity));
+    }
+
+    @Override
+    public Page<Article> listPage(Page<Article> page, Wrapper<Article> queryWrapper) {
+        return fillCategoryName(super.listPage(page, queryWrapper));
+    }
+
+    /**
+     * 按分类 ID 批量回填 categoryName
+     *
+     * @param page 分页结果
+     * @return 回填后的分页结果（原对象）
+     */
+    private Page<Article> fillCategoryName(Page<Article> page) {
+        List<Article> records = page == null ? null : page.getRecords();
+        if (records == null || records.isEmpty()) {
+            return page;
+        }
+        Set<Long> categoryIds = records.stream()
+                .map(Article::getCategoryId)
+                .filter(StringUtils::isNumeric)
+                .map(Long::valueOf)
+                .collect(Collectors.toSet());
+        if (categoryIds.isEmpty()) {
+            return page;
+        }
+        Map<Long, String> nameById = categoryMapper
+                .selectList(new QueryWrapper<Category>().select("id", "name").in("id", categoryIds))
+                .stream()
+                .collect(Collectors.toMap(Category::getId, Category::getName, (a, b) -> a, HashMap::new));
+        records.forEach(article -> {
+            if (StringUtils.isNumeric(article.getCategoryId())) {
+                article.setCategoryName(nameById.get(Long.valueOf(article.getCategoryId())));
+            }
+        });
+        return page;
+    }
 
     /**
      * 从缓存中获取首页资讯列表
