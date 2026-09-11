@@ -1,0 +1,42 @@
+{
+  "projectName": "la-cms 内容管理接口",
+  "serverUrl": "http://127.0.0.1:8080",
+  "outPath": "target/smart-doc",
+  "packageFilters": "com.kylin.cms.controller.*",
+  "allInOne": true,
+  "coverOld": true,
+  "createDebugPage": true,
+  "isStrict": false,
+  "showAuthor": false,
+  "inlineEnum": true,
+  "requestHeaders": [
+    {
+      "name": "token",
+      "type": "string",
+      "desc": "登录令牌，格式为 Bearer {access_token}。仅管理端 /cms/** 接口需要；/app/cms/** 公开只读接口不需要",
+      "value": "Bearer ",
+      "required": true,
+      "pathPatterns": "/cms/**"
+    }
+  ],
+  "requestParams": [
+    {
+      "name": "current",
+      "type": "int",
+      "desc": "当前页码，从 1 开始",
+      "value": "1",
+      "required": false,
+      "paramIn": "query",
+      "pathPatterns": "/cms/ad/list,/cms/article/list,/cms/category/list,/cms/expert/list,/cms/favorite/list,/cms/module/list,/cms/service/list,/cms/trend/list,/app/cms/article/list,/app/cms/expert/list"
+    },
+    {
+      "name": "size",
+      "type": "int",
+      "desc": "每页条数",
+      "value": "10",
+      "required": false,
+      "paramIn": "query",
+      "pathPatterns": "/cms/ad/list,/cms/article/list,/cms/category/list,/cms/expert/list,/cms/favorite/list,/cms/module/list,/cms/service/list,/cms/trend/list,/app/cms/article/list,/app/cms/expert/list"
+    }
+  ]
+}
