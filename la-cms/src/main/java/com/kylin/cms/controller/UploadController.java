@@ -1,6 +1,6 @@
 package com.kylin.cms.controller;
 
-import cn.dev33.satoken.annotation.SaIgnore;
+import cn.dev33.satoken.annotation.SaCheckLogin;
 import com.kylin.common.core.annotation.NoApiInterceptor;
 import com.kylin.common.core.beans.ResultBean;
 import com.kylin.common.core.exception.ServiceException;
@@ -50,6 +50,14 @@ public class UploadController {
     /** 默认过期时间：30分钟 */
     private static final long DEFAULT_EXPIRE_TIME = 30 * 60 ;
 
+    /**
+     * 上传文件到对象存储
+     *
+     * @param file 待上传的文件
+     * @param type 文件类型（ad、article、avatar、other 等，对应 FileType）
+     * @return key（对象存储路径）和 url（访问地址）
+     */
+    @SaCheckLogin
     @NoApiInterceptor
     @PostMapping("/upload")
     public ResultBean<Object> importData(@RequestParam("file") MultipartFile file, @RequestParam("type") String type) {
@@ -79,7 +87,7 @@ public class UploadController {
      * @param expireTime  过期时间（秒），可选，默认30分钟
      * @return 上传凭证信息
      */
-    @SaIgnore
+    @SaCheckLogin
     @GetMapping("/direct/upload/policy")
     public ResultBean<Map<String, Object>> getDirectUploadPolicy(
             @RequestParam String fileType,
