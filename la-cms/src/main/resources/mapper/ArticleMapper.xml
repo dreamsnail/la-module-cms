@@ -7,7 +7,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
     <resultMap type="com.kylin.cms.entity.Article" id="ArticleResult">
         <result property="id"    column="id"    />
         <result property="title"    column="title"    />
-        <result property="summar"    column="summar"    />
+        <result property="summary"   column="summary"   />
         <result property="categoryId"    column="category_id"    />
         <result property="parentId"    column="parent_id"    />
         <result property="listPicUrl"    column="list_pic_url"    />

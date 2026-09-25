@@ -37,7 +37,7 @@ public class ServiceDetailController
     /**
      * 查询服务详情列表
      */
-    @SaCheckPermission("cms:serviceDetail:list")
+    @SaCheckPermission("cms:service:list")
     @GetMapping("/list")
     public ResultBean<Page<ServiceDetail>> list(ServiceDetail serviceDetail)
     {
@@ -57,7 +57,7 @@ public class ServiceDetailController
     /**
      * 获取服务详情详细信息
      */
-    @SaCheckPermission("cms:serviceDetail:query")
+    @SaCheckPermission("cms:service:query")
     @GetMapping(value = "/{serviceDetailId}")
     public ResultBean<ServiceDetail> getInfo(@PathVariable Long serviceDetailId)
     {
@@ -70,7 +70,7 @@ public class ServiceDetailController
     /**
      * 新增服务详情
      */
-    @SaCheckPermission("cms:serviceDetail:add")
+    @SaCheckPermission("cms:service:add")
     @Log(title = "服务详情", businessType = BusinessType.INSERT)
     @PostMapping
     public ResultBean<Object> add(@RequestBody @Valid ServiceDetail serviceDetail)
@@ -87,7 +87,7 @@ public class ServiceDetailController
     /**
      * 修改服务详情
      */
-    @SaCheckPermission("cms:serviceDetail:edit")
+    @SaCheckPermission("cms:service:edit")
     @Log(title = "服务详情", businessType = BusinessType.UPDATE)
     @PutMapping
     public ResultBean<Object> edit(@RequestBody @Valid ServiceDetail serviceDetail)
@@ -101,7 +101,7 @@ public class ServiceDetailController
     /**
      * 删除服务详情
      */
-    @SaCheckPermission("cms:serviceDetail:remove")
+    @SaCheckPermission("cms:service:remove")
     @Log(title = "服务详情", businessType = BusinessType.DELETE)
     @DeleteMapping("/{serviceDetailId}")
     public ResultBean<Object> remove(@PathVariable Long serviceDetailId)

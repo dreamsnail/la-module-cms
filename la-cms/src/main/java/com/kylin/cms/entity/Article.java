@@ -23,7 +23,7 @@ public class Article extends DataEntity<Article>
 
     /** 文章摘要 */
     @Excel(name = "文章摘要")
-    private String summar;
+    private String summary;
 
     /** 栏目编号 */
     @Excel(name = "栏目编号")
