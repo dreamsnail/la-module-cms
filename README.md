@@ -62,25 +62,6 @@ public class YourApplication {
   如果不引 `la-system`，需要自己实现一个，否则所有 `@SaCheckPermission` 都拿不到权限。
 - 文件上传依赖 `la-common-oss`（已作为传递依赖引入），需要配置 `la.oss.*`。
 
-> ⚠️ **`la-cms` 会额外拉进 Sentinel。** 它的 pom 里有一条 active 的
-> `spring-cloud-starter-alibaba-sentinel` 依赖（`la-system` 没有），
-> 传递引入约 15 个 `com.alibaba.csp:sentinel-*` jar。
-> 这是早期微服务形态的遗留（同一个 pom 里的 Nacos 依赖已经注释掉了，Sentinel 这条漏了），
-> 代码里并没有实际使用。如果你的项目不需要 Sentinel，引入时可以 `<exclusions>` 掉：
->
-> ```xml
-> <dependency>
->     <groupId>com.kylin</groupId>
->     <artifactId>la-cms</artifactId>
->     <version>4.0.0-SNAPSHOT</version>
->     <exclusions>
->         <exclusion>
->             <groupId>com.alibaba.cloud</groupId>
->             <artifactId>spring-cloud-starter-alibaba-sentinel</artifactId>
->         </exclusion>
->     </exclusions>
-> </dependency>
-> ```
 
 ---
 
@@ -152,7 +133,7 @@ cms:article:{list,query,add,edit,remove}
 cms:category:{list,query,add,edit,remove}
 cms:expert:{list,query,add,edit,remove}
 cms:module:{list,query,add,edit,remove}
-cms:serviceDetail:{list,query,add,edit,remove}
+cms:service:{list,query,add,edit,remove}
 cms:trend:{list,query,add,edit,remove}
 cms:favorite:{list,add,remove}
 ```
